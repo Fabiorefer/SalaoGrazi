@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salão de Manicure Graziele</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    body { background-color: #fff0f5; color: #333; }
+
+    header {
+      background-color: #e75480;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header img.logo {
+      max-width: 300px;
+      height: auto;
+    }
+
+    section {
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #e75480;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    /* Galeria horizontal */
+    .galeria {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px;
+      justify-content: center;
+    }
+
+    .galeria img {
+      width: 200px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, button {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #e75480;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #d1436b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #f8f8f8;
+      color: #666;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo-graziele.png" alt="Logo Salão Graziele" class="logo"/>
+  </header>
+
+  <section>
+    <h2>Fotos dos nossos trabalhos</h2>
+    <div class="galeria">
+      <img src="trabalho1.jpg" alt="Unhas decoradas 1" />
+      <img src="trabalho2.jpg" alt="Unhas decoradas 2" />
+      <img src="trabalho3.jpg" alt="Unhas decoradas 3" />
+      <img src="trabalho4.jpg" alt="Unhas decoradas 4" />
+      <img src="trabalho6.jpg" alt="Unhas decoradas 5" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Agende seu horário</h2>
+    <form onsubmit="abrirDialogoWhatsApp(event)">
+      <input type="text" id="nome" placeholder="Seu nome" required />
+      <input type="tel" id="telefone" placeholder="Seu telefone" required />
+      <button type="submit">Agendar</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Salão de Manicure Graziele - Todos os direitos reservados.
+  </footer>
+
+  <script>
+    function abrirDialogoWhatsApp(event) {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+
+      if (!nome || !telefone) {
+        alert("Por favor, preencha seu nome e telefone antes de continuar.");
+        return;
+      }
+
+      const confirmar = confirm("Deseja abrir o WhatsApp para confirmar seu agendamento?");
+      if (confirmar) {
+        const mensagem = `Olá, meu nome é ${nome}. Gostaria de agendar um horário. Meu telefone é ${telefone}.`;
+        const numeroWhatsApp = "5517981169470"; // Número atualizado da Graziele
+        const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+        window.open(url, "_blank");
+      } else {
+        alert("Agendamento cancelado. Você pode tentar novamente quando quiser 😊");
+      }
+    }
+  </script>
+
+</body>
+</html>
